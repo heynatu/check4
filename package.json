@@ -1,0 +1,38 @@
+{
+  "name": "dreamlab",
+  "private": true,
+  "version": "1.0.1",
+  "description": "DreamLab - Khong gian thuc hanh Tin hoc tuong tac cho hoc sinh lop 3, 4 va 5",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite",
+    "check:source": "node scripts/check-source.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "node --experimental-strip-types --test scripts/test-core.mjs scripts/test-grade3.mjs scripts/test-grade4.mjs scripts/test-grade5.mjs scripts/test-integration.mjs scripts/test-release.mjs",
+    "build": "npm run typecheck && vite build",
+    "verify": "npm run check:source && npm test && npm run build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "canvas-confetti": "1.9.4",
+    "lucide-react": "1.81.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "1.9.0",
+    "@types/node": "24.19.4",
+    "@types/react": "18.3.32",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "6.3.0",
+    "autoprefixer": "10.7.0",
+    "postcss": "8.5.33",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  }
+}
